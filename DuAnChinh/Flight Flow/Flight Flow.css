@@ -1,0 +1,436 @@
+/* ==========================================================================
+   FLIGHT FLOW DESIGN SYSTEM - MAIN CSS
+   ========================================================================== */
+
+/* 1. ROOT VARIABLES & RESET */
+:root {
+    --primary: #8DD3BB;
+    --primary-dark: #74C0A5;
+    --secondary: #112211;
+    --text-dark: #112211;
+    --text-muted: #79747E;
+    --bg-light: #FAFAFA;
+    --white: #FFFFFF;
+    --border: #EAEAEA;
+    --shadow: 0px 4px 16px rgba(17, 34, 17, 0.05);
+    --radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 2. GLOBAL BUTTONS */
+.btn {
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-text { background: transparent; color: var(--white); }
+.btn-light { background: var(--white); color: var(--secondary); }
+.btn-light:hover { background: #F0F0F0; }
+.btn-primary { background: var(--primary); color: var(--secondary); }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-secondary { background: var(--secondary); color: var(--white); }
+.btn-dark { background: var(--secondary); color: var(--white); }
+.btn-dark:hover { background: #333; }
+
+.btn-outline {
+    background: transparent;
+    color: var(--secondary);
+    border: 1px solid var(--primary);
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-secondary-outline {
+    background: transparent;
+    border: 1px solid var(--secondary);
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--secondary);
+    text-decoration: none;
+}
+
+/* 3. HEADER & NAVIGATION */
+header {
+    padding: 24px 0;
+    background: transparent;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+}
+
+.static-header {
+    padding: 24px 0;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--white);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dark-logo, .static-header .logo {
+    color: var(--secondary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+}
+
+.nav-links a, .header-link {
+    text-decoration: none;
+    color: var(--white);
+    font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: opacity 0.2s;
+}
+
+.nav-links a:hover { opacity: 0.8; }
+.header-link { color: var(--secondary) !important; }
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.cart-icon {
+    position: relative;
+    font-size: 20px;
+    color: var(--white);
+    text-decoration: none;
+}
+
+.static-header .cart-icon { color: var(--secondary); }
+
+.cart-icon #cart-item-count {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background: #FF4D4F;
+    color: white;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1px solid var(--white);
+}
+
+/* 4. HERO SECTION */
+.hero {
+    position: relative;
+    height: 600px;
+    margin: 16px;
+    border-radius: 24px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.5) 100%),
+                url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--white);
+    padding: 0 20px;
+}
+
+.hero-subtitle {
+    font-size: 32px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.hero-title {
+    font-size: 56px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+}
+
+.hero-desc {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 40px;
+}
+
+/* 5. SEARCH FORM WIDGET */
+.search-container {
+    max-width: 1200px;
+    margin: -100px auto 80px auto;
+    position: relative;
+    z-index: 10;
+    padding: 0 20px;
+}
+
+.search-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0px 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.search-tabs {
+    display: flex;
+    gap: 32px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 16px;
+    margin-bottom: 32px;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-dark);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 12px;
+    position: relative;
+}
+
+.tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -17px;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--primary);
+    border-radius: 2px;
+}
+
+.search-fields {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.field-group {
+    position: relative;
+    border: 1px solid #CCC;
+    border-radius: 8px;
+    padding: 8px 16px;
+}
+
+.field-group label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.field-group input, .field-group select {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+    background: transparent;
+}
+
+.search-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 16px;
+    align-items: center;
+}
+
+/* 6. FLIGHT RESULTS & FILTERS LAYOUT */
+.results-search-container {
+    background: var(--primary);
+    padding: 24px 0;
+}
+
+.results-search-form {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr) auto;
+    gap: 16px;
+}
+
+.results-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 24px;
+    padding: 40px 0;
+}
+
+.filters-sidebar {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    height: fit-content;
+}
+
+.flight-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: 100px 1fr auto;
+    gap: 24px;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.flight-price .price-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--primary);
+    display: block;
+    margin-bottom: 16px;
+}
+
+/* 7. CHECKOUT & PAYMENT FLOW */
+.checkout-grid {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 32px;
+}
+
+.payment-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.payment-card {
+    border: 1px solid var(--border);
+    padding: 16px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.payment-card.active {
+    border-color: var(--primary);
+    background: #F0F9F6;
+}
+
+/* 8. NEWSLETTER & FOOTER */
+.newsletter {
+    background: #CDEAE1;
+    border-radius: 20px;
+    padding: 40px;
+    position: relative;
+    margin-bottom: -80px;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 12px;
+}
+
+.newsletter-form input {
+    padding: 16px 24px;
+    border-radius: 8px;
+    border: none;
+    width: 300px;
+    font-size: 14px;
+    outline: none;
+}
+
+footer {
+    background: var(--secondary);
+    padding: 140px 0 60px 0;
+    color: var(--white);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr repeat(4, 1fr);
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+/* 9. RESPONSIVE MEDIA QUERIES */
+@media (max-width: 1024px) {
+    .search-fields { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .hero-title { font-size: 36px; }
+    .search-fields, .checkout-grid, .results-layout { grid-template-columns: 1fr; }
+    .newsletter { flex-direction: column; text-align: center; gap: 24px; }
+    .newsletter-form { width: 100%; flex-direction: column; }
+    .newsletter-form input { width: 100%; }
+}
+/* page2.css - Chỉ chứa giao diện riêng cho trang tìm kiếm */
+.search-bar-compact { background: var(--white); padding: 20px; border-radius: 16px; display: flex; gap: 20px; align-items: center; }
+.flight-card { display: grid; grid-template-columns: 120px 1fr auto; align-items: center; gap: 20px; margin-bottom: 16px; border: 1px solid #EAEAEA; }
+.airline-logo { width: 60px; }
+.price-tag { font-size: 24px; font-weight: 700; color: var(--primary); }

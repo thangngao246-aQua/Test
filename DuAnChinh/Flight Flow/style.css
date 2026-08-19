@@ -1,0 +1,58 @@
+/* Bổ sung/Kiểm tra trong style.css chung */
+
+/* Layout 2 cột cho trang kết quả */
+.results-container {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 24px;
+    padding: 40px 0;
+}
+
+/* Thanh tìm kiếm thu gọn ở đầu trang kết quả */
+.search-bar-compact {
+    background: var(--white);
+    padding: 16px 24px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+}
+
+.compact-inputs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    width: 100%;
+}
+
+.compact-group label {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 2px;
+}
+
+.compact-group span {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+/* style.css - Design System dùng chung */
+:root {
+    --primary: #8DD3BB;
+    --primary-dark: #74C0A5;
+    --secondary: #112211;
+    --white: #FFFFFF;
+    --text-muted: #79747E;
+    --shadow: 0px 4px 16px rgba(17, 34, 17, 0.05);
+}
+
+/* Các thành phần tái sử dụng */
+.btn { padding: 12px 24px; border-radius: 8px; font-weight: 600; cursor: pointer; border: none; }
+.btn-primary { background: var(--primary); color: var(--secondary); }
+.card { background: var(--white); border-radius: 12px; box-shadow: var(--shadow); padding: 24px; }
+
+/* Layout Grid chung */
+.results-layout { display: grid; grid-template-columns: 280px 1fr; gap: 24px; }
